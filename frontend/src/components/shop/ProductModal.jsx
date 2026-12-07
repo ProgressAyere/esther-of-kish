@@ -5,6 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { categoryLabel, formatPrice, GENDERS } from "@/lib/products";
 import { ColourPicker, PurchaseRow, SizePicker, useProductSelection } from "./product-ui";
+import { VirtualTryOn } from "./VirtualTryOn";
 
 // The popup that opens when a product is chosen in the shop grid.
 // Layout follows the reference: thumbnails + large photo on the left,
@@ -123,6 +124,11 @@ export default function ProductModal({ product, onClose }) {
 
           <div className="mt-6">
             <SizePicker product={product} selection={selection} />
+          </div>
+
+          {/* Virtual Try-On */}
+          <div className="mt-6">
+            <VirtualTryOn product={product} />
           </div>
 
           <div className="mt-7">

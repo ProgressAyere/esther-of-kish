@@ -3,6 +3,7 @@ const nextConfig = {
   /* config options here */
   experimental: {
     agentFeedback: false,
+    agentUpgrade: "security",
   },
   cacheComponents: true,
   partialPrefetching: true,

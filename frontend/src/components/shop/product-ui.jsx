@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Check } from "lucide-react";
 import { SIZE_GUIDES } from "@/lib/products";
 import { addToCart, toggleWishlist, useWishlist } from "@/lib/cart";
 
@@ -244,13 +245,19 @@ export function PurchaseRow({ product, selection, tone = "light" }) {
       <button
         type="button"
         onClick={selection.add}
-        className={`h-12 flex-1 rounded-sm text-sm font-bold tracking-[0.12em] transition ${
+        className={`flex h-12 flex-1 items-center justify-center gap-2 rounded-sm text-sm font-bold tracking-[0.12em] transition ${
           dark
             ? "bg-[#f3ece2] text-[#14110e] hover:bg-white"
             : "bg-black text-white hover:bg-stone-800"
         }`}
       >
-        {selection.added ? "ADDED ✓" : "ADD TO CART"}
+        {selection.added ? (
+          <>
+            <Check size={18} /> ADDED
+          </>
+        ) : (
+          "ADD TO CART"
+        )}
       </button>
       <HeartButton slug={product.slug} tone={tone} />
     </div>
